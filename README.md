@@ -1,64 +1,36 @@
-# Trending Piggybacking Simulator
+# TrentPilot
 
-A Windows 95-styled Python web app that generates complete 5-video YouTube marketing campaigns for your product by piggybacking on real trending topics.
+TrentPilot turns a product brief and a collection of trending YouTube videos into five campaign script drafts. The project explores two distinct decisions: which topics attract engagement in the dataset, and which of those topics fit a particular campaign.
 
-## What It Does
+[Try the original team demo on Vercel](https://data-hackathon-2026.vercel.app/)
 
-Enter your product, target audience, and campaign goal — the app scans a YouTube trending dataset, picks the top viral tags by engagement, and generates:
+![Campaign brief form in the original team demo](docs/team-demo.png)
 
-- **5 unique video scripts** (Hook → Body → CTA), one per trending angle
-- **Posting schedule** (Day 1, 3, 5, 8, 12)
-- **Campaign milestones** (Views → Followers → CTR → Conversions)
-- **Copy-to-clipboard** for all scripts
+## How topic selection works
 
-Video formats included:
-| # | Format | Goal |
-|---|--------|------|
-| 1 | 🎣 Trend Hook | Awareness |
-| 2 | 🏆 Challenge Video | Engagement |
-| 3 | ⚔️ Comparison Video | Credibility |
-| 4 | 💬 Story Video | Trust |
-| 5 | 🚀 Results Video | Conversion |
+1. **Aggregate engagement.** The Python data processor splits each video's pipe-delimited tags, normalises case and accumulates the video's likes against each eligible tag. It ranks tags by total likes. This measures engagement in the input sample and gives frequently occurring tags more opportunities to rank highly.
+2. **Condition on the brief.** In model-assisted mode, the generator supplies the leading topics alongside the product details, audience and campaign goal. Its prompt asks the model to weigh trend strength and business fit and choose five distinct angles. Those fit scores are model judgements.
+3. **Generate drafts.** The FastAPI application renders the scripts and posting schedule using Jinja templates. A local template generator supports offline demonstrations when a model key is absent or a request fails.
 
-## Tech Stack
+[Ranking and generation code](data_processor.py) · [Routes and form handling](main.py)
 
-- **Backend:** Python + FastAPI
-- **Templates:** Jinja2 HTML
-- **Styling:** Custom Windows 95 / Minesweeper CSS
-- **Data:** Pandas (reads YouTube trending CSV)
+## Run locally
 
-## Setup & Run
+From the repository root:
 
-```bash
-# Create virtualenv
-python3 -m venv venv
-source venv/bin/activate
-
-# Install dependencies
-pip install fastapi uvicorn pandas jinja2 python-multipart
-
-# Drop your YouTube trending CSV into the parent folder as CA_Trending.csv
-# Expected columns: tags, likes, title, channel_title, views
-
-# Run
-uvicorn main:app --reload --port 8000
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn main:app --reload
 ```
 
-Open [http://localhost:8000](http://localhost:8000)
+Open http://127.0.0.1:8000. To rank your own data, place a CSV named CA_Trending.csv in the repository root before starting the server. The ranking routine reads the tags and likes columns. Without ranked data the trends table stays empty and the local generator uses a generic topic. Restart the server after replacing the data because the ranking is cached in memory. Local template mode runs without credentials. Model-assisted generation reads OPENAI_API_KEY from the environment.
 
-## Pages
+## Verification
 
-| Route | Description |
-|-------|-------------|
-| `/` | Home — input form |
-| `/campaign` | 5-video campaign with full scripts |
-| `/trends` | Browse top trending tags from dataset |
+Run the offline checks with `python -m unittest discover -s tests -v`. They cover tag normalisation, cumulative engagement ranking and campaign generation with an empty candidate pool. GitHub Actions runs the suite on pushes and pull requests.
 
-## Algorithm
+## Project history and contribution
 
-1. Parse all rows in `CA_Trending.csv`
-2. Aggregate total likes per tag keyword → rank top 100 trends
-3. Randomly sample 5 different trends (one per video type)
-4. Apply 5 scriptwriting templates with product + trend substitution
-
-> **To upgrade to real AI**: replace `generate_campaign()` in `data_processor.py` with an OpenAI API call — the routes and templates stay unchanged.
+This portfolio fork preserves the history of the [original team repository](https://github.com/jialucui/data-hackathon-2026). Qianhui (Helen) Cao contributed the [initial application and campaign workflow](https://github.com/cowwwww/TrentPilot/commit/ef5813c) and [revised script generation and environment-based API key loading](https://github.com/cowwwww/TrentPilot/commit/18c605f). The public demo above is the team deployment.

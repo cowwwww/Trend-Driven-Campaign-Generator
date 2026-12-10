@@ -16,7 +16,7 @@ def get_top_trends(limit=50):
     
     try:
         if not os.path.exists(CSV_PATH):
-            _trends_cache = [{"tag": "viral challenge", "score": 999}]
+            _trends_cache = []
             return _trends_cache[:limit]
         
         df = pd.read_csv(CSV_PATH)
@@ -37,7 +37,7 @@ def get_top_trends(limit=50):
         return _trends_cache[:limit]
     except Exception as e:
         print(f"Error parsing data: {e}")
-        _trends_cache = [{"tag": "viral content", "score": 999}]
+        _trends_cache = []
         return _trends_cache[:limit]
 
 
@@ -98,6 +98,8 @@ def generate_campaign(
         return _fallback_campaign(product, (product_details or "").strip(), audience, goal)
 
     trends = get_top_trends(50)
+    if not trends:
+        return _fallback_campaign(product, (product_details or "").strip(), audience, goal)
     trends_list = [t["tag"] for t in trends]
     # Same pool each run, but order changes so the model does not lock onto identical trend picks/copy.
     trends_shuffled = trends_list.copy()
@@ -314,7 +316,7 @@ def _fallback_campaign(product: str, product_details: str, audience: str, goal: 
     """
     # Pick 5 different trends for 5 different videos
     trends = get_top_trends(100)
-    selected = random.sample(trends, min(5, len(trends)))
+    selected = random.sample(trends, min(5, len(trends))) or [{'tag': 'general interest'}]
     
     video_types = [
         {
@@ -492,7 +494,7 @@ def generate_video_script(product: str, product_details: str, audience: str, goa
         "title": script_data["title"],
         "type": vkey,
         "format": vtype["format"],
-        "algorithm_analysis": f"TrendStrength 0.88. BusinessMatch 0.91 (Semantic overlap with features). Combined Score 0.89.",
+        "algorithm_analysis": f"Template mode selected the topic {trend!r}. No model fit score was calculated.",
         "fine_tuning": "Adjust pacing to a strict 15s cadence where applicable; actively tune edit rhythm to retention curves.",
         "best_post_time": "16:00 - 18:00 (Optimized for after-school/end of workday traffic spike).",
         "content_strategy": "Include a mildly arguable statement in the first 5 seconds to drive Comment Intensity.",

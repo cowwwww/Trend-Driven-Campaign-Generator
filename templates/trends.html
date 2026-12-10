@@ -31,6 +31,8 @@
                         <td style="padding: 2px 4px;">{{ trend.tag }}</td>
                         <td style="text-align: right; padding: 2px 4px;">{{ trend.score }}</td>
                     </tr>
+                    {% else %}
+                    <tr><td colspan="3">No ranked topics available. Load a trending-video CSV to see engagement scores.</td></tr>
                     {% endfor %}
                 </tbody>
             </table>

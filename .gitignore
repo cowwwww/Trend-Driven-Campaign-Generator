@@ -24,4 +24,4 @@ build/
 Thumbs.db
 
 # Data (large CSV - don't commit)
-../CA_Trending.csv
+/CA_Trending.csv
