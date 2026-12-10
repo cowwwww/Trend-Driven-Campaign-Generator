@@ -1,0 +1,13 @@
+{
+  "purpose": "Author-defined smoke evaluation, not an independent benchmark. Judgments are incomplete and unreviewed; do not claim general marketing effectiveness.",
+  "queries": [
+    {"query":"Coffee beans and espresso brewing", "relevant":["coffee","coffee shop","espresso","latte","barista"]},
+    {"query":"Python programming course", "relevant":["python","programming","coding","computer programming","python tutorial"]},
+    {"query":"Makeup and skincare products", "relevant":["makeup","skincare","beauty","skin care","cosmetics"]},
+    {"query":"Wireless headphones and audio equipment", "relevant":["headphones","audio","earphones","wireless headphones","bluetooth headphones"]},
+    {"query":"Fitness training and exercise", "relevant":["fitness","exercise","workout","training","gym"]},
+    {"query":"Home cooking recipes", "relevant":["cooking","recipes","recipe","food","baking"]},
+    {"query":"Photography camera equipment", "relevant":["photography","camera","cameras","dslr","canon"]},
+    {"query":"Video gaming computer accessories", "relevant":["gaming","video games","pc gaming","computer","games"]}
+  ]
+}

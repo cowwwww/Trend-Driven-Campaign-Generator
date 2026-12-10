@@ -1,0 +1,612 @@
+{
+  "caveat": "Author-defined smoke evaluation, not an independent benchmark. Judgments are incomplete and unreviewed; do not claim general marketing effectiveness.",
+  "query_count": 8,
+  "averages": {
+    "popularity": {
+      "precision_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "token_overlap": 0.0
+    },
+    "bm25_diversity": {
+      "precision_at_5": 0.45,
+      "ndcg_at_5": 0.5452,
+      "token_overlap": 0.125
+    },
+    "dense_only": {
+      "precision_at_5": 0.375,
+      "ndcg_at_5": 0.4536,
+      "token_overlap": 0.1406
+    },
+    "hybrid_no_diversity": {
+      "precision_at_5": 0.425,
+      "ndcg_at_5": 0.5611,
+      "token_overlap": 0.1812
+    },
+    "hybrid_diversity": {
+      "precision_at_5": 0.375,
+      "ndcg_at_5": 0.5175,
+      "token_overlap": 0.1521
+    }
+  },
+  "per_query": [
+    {
+      "query": "Coffee beans and espresso brewing",
+      "judged_relevant_in_corpus": [
+        "coffee",
+        "coffee shop",
+        "espresso",
+        "latte"
+      ],
+      "seconds_all_methods": 1.611,
+      "methods": {
+        "popularity": {
+          "precision_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "token_overlap": 0.0,
+          "top_tags": [
+            "funny",
+            "comedy",
+            "pop",
+            "rap",
+            "bts"
+          ]
+        },
+        "bm25_diversity": {
+          "precision_at_5": 0.6,
+          "ndcg_at_5": 0.7365896932159578,
+          "token_overlap": 0.1,
+          "top_tags": [
+            "espresso",
+            "beans",
+            "coffee",
+            "jelly beans",
+            "coffee shop"
+          ]
+        },
+        "dense_only": {
+          "precision_at_5": 0.6,
+          "ndcg_at_5": 0.8048099750039491,
+          "token_overlap": 0.13333333333333333,
+          "top_tags": [
+            "espresso",
+            "coffee shop",
+            "morning coffee",
+            "coffee",
+            "starbucks"
+          ]
+        },
+        "hybrid_no_diversity": {
+          "precision_at_5": 0.6,
+          "ndcg_at_5": 0.8318724637288826,
+          "token_overlap": 0.13333333333333333,
+          "top_tags": [
+            "espresso",
+            "coffee",
+            "coffee shop",
+            "morning coffee",
+            "beans"
+          ]
+        },
+        "hybrid_diversity": {
+          "precision_at_5": 0.6,
+          "ndcg_at_5": 0.8048099750039491,
+          "token_overlap": 0.13333333333333333,
+          "top_tags": [
+            "espresso",
+            "coffee",
+            "beans",
+            "coffee shop",
+            "morning coffee"
+          ]
+        }
+      }
+    },
+    {
+      "query": "Python programming course",
+      "judged_relevant_in_corpus": [
+        "coding",
+        "python"
+      ],
+      "seconds_all_methods": 1.618,
+      "methods": {
+        "popularity": {
+          "precision_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "token_overlap": 0.0,
+          "top_tags": [
+            "funny",
+            "comedy",
+            "pop",
+            "rap",
+            "bts"
+          ]
+        },
+        "bm25_diversity": {
+          "precision_at_5": 0.2,
+          "ndcg_at_5": 0.6131471927654584,
+          "token_overlap": 0.25,
+          "top_tags": [
+            "python",
+            "course",
+            "golf course",
+            "makeup course",
+            "crash course"
+          ]
+        },
+        "dense_only": {
+          "precision_at_5": 0.2,
+          "ndcg_at_5": 0.6131471927654584,
+          "token_overlap": 0.0,
+          "top_tags": [
+            "python",
+            "crashcourse",
+            "cours",
+            "corsi",
+            "crash course"
+          ]
+        },
+        "hybrid_no_diversity": {
+          "precision_at_5": 0.2,
+          "ndcg_at_5": 0.6131471927654584,
+          "token_overlap": 0.25,
+          "top_tags": [
+            "python",
+            "course",
+            "crash course",
+            "makeup course",
+            "golf course"
+          ]
+        },
+        "hybrid_diversity": {
+          "precision_at_5": 0.2,
+          "ndcg_at_5": 0.6131471927654584,
+          "token_overlap": 0.13333333333333333,
+          "top_tags": [
+            "python",
+            "course",
+            "crash course",
+            "makeup course",
+            "cours"
+          ]
+        }
+      }
+    },
+    {
+      "query": "Makeup and skincare products",
+      "judged_relevant_in_corpus": [
+        "beauty",
+        "cosmetics",
+        "makeup",
+        "skin care",
+        "skincare"
+      ],
+      "seconds_all_methods": 1.296,
+      "methods": {
+        "popularity": {
+          "precision_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "token_overlap": 0.0,
+          "top_tags": [
+            "funny",
+            "comedy",
+            "pop",
+            "rap",
+            "bts"
+          ]
+        },
+        "bm25_diversity": {
+          "precision_at_5": 0.4,
+          "ndcg_at_5": 0.5087403079104241,
+          "token_overlap": 0.1,
+          "top_tags": [
+            "skincare",
+            "products",
+            "makeup",
+            "skincare routine",
+            "beauty products"
+          ]
+        },
+        "dense_only": {
+          "precision_at_5": 0.4,
+          "ndcg_at_5": 0.36005461457723403,
+          "token_overlap": 0.13333333333333333,
+          "top_tags": [
+            "beauty products",
+            "makeup",
+            "makeup shopping",
+            "skincare",
+            "makeup collection"
+          ]
+        },
+        "hybrid_no_diversity": {
+          "precision_at_5": 0.4,
+          "ndcg_at_5": 0.5087403079104241,
+          "token_overlap": 0.1,
+          "top_tags": [
+            "skincare",
+            "beauty products",
+            "makeup",
+            "skincare routine",
+            "makeup shopping"
+          ]
+        },
+        "hybrid_diversity": {
+          "precision_at_5": 0.4,
+          "ndcg_at_5": 0.5087403079104241,
+          "token_overlap": 0.075,
+          "top_tags": [
+            "skincare",
+            "beauty products",
+            "makeup",
+            "skin care products",
+            "skincare routine"
+          ]
+        }
+      }
+    },
+    {
+      "query": "Wireless headphones and audio equipment",
+      "judged_relevant_in_corpus": [
+        "audio",
+        "bluetooth headphones",
+        "earphones",
+        "headphones",
+        "wireless headphones"
+      ],
+      "seconds_all_methods": 1.192,
+      "methods": {
+        "popularity": {
+          "precision_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "token_overlap": 0.0,
+          "top_tags": [
+            "funny",
+            "comedy",
+            "pop",
+            "rap",
+            "bts"
+          ]
+        },
+        "bm25_diversity": {
+          "precision_at_5": 0.6,
+          "ndcg_at_5": 0.639945385422766,
+          "token_overlap": 0.1,
+          "top_tags": [
+            "wireless headphones",
+            "equipment",
+            "audio",
+            "wireless",
+            "headphones"
+          ]
+        },
+        "dense_only": {
+          "precision_at_5": 0.8,
+          "ndcg_at_5": 0.7860137352654724,
+          "token_overlap": 0.25,
+          "top_tags": [
+            "wireless headphones",
+            "best headphones",
+            "headphones",
+            "earphones",
+            "bluetooth headphones"
+          ]
+        },
+        "hybrid_no_diversity": {
+          "precision_at_5": 0.6,
+          "ndcg_at_5": 0.6843515475204855,
+          "token_overlap": 0.3,
+          "top_tags": [
+            "wireless headphones",
+            "headphones",
+            "wireless",
+            "best headphones",
+            "bluetooth headphones"
+          ]
+        },
+        "hybrid_diversity": {
+          "precision_at_5": 0.6,
+          "ndcg_at_5": 0.7227265726449519,
+          "token_overlap": 0.18333333333333332,
+          "top_tags": [
+            "wireless headphones",
+            "audio",
+            "headphones",
+            "wireless",
+            "best headphones"
+          ]
+        }
+      }
+    },
+    {
+      "query": "Fitness training and exercise",
+      "judged_relevant_in_corpus": [
+        "exercise",
+        "fitness",
+        "gym",
+        "training",
+        "workout"
+      ],
+      "seconds_all_methods": 1.289,
+      "methods": {
+        "popularity": {
+          "precision_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "token_overlap": 0.0,
+          "top_tags": [
+            "funny",
+            "comedy",
+            "pop",
+            "rap",
+            "bts"
+          ]
+        },
+        "bm25_diversity": {
+          "precision_at_5": 0.6,
+          "ndcg_at_5": 0.7227265726449519,
+          "token_overlap": 0.1,
+          "top_tags": [
+            "exercise",
+            "training",
+            "fitness",
+            "pitbull training",
+            "functional fitness"
+          ]
+        },
+        "dense_only": {
+          "precision_at_5": 0.4,
+          "ndcg_at_5": 0.27727342735504823,
+          "token_overlap": 0.13333333333333333,
+          "top_tags": [
+            "working out",
+            "functional fitness",
+            "the sport of fitness",
+            "workout",
+            "fitness"
+          ]
+        },
+        "hybrid_no_diversity": {
+          "precision_at_5": 0.6,
+          "ndcg_at_5": 0.7227265726449519,
+          "token_overlap": 0.13333333333333333,
+          "top_tags": [
+            "fitness",
+            "training",
+            "exercise",
+            "functional fitness",
+            "the sport of fitness"
+          ]
+        },
+        "hybrid_diversity": {
+          "precision_at_5": 0.6,
+          "ndcg_at_5": 0.7227265726449519,
+          "token_overlap": 0.13333333333333333,
+          "top_tags": [
+            "fitness",
+            "training",
+            "exercise",
+            "functional fitness",
+            "the sport of fitness"
+          ]
+        }
+      }
+    },
+    {
+      "query": "Home cooking recipes",
+      "judged_relevant_in_corpus": [
+        "baking",
+        "cooking",
+        "food",
+        "recipe",
+        "recipes"
+      ],
+      "seconds_all_methods": 1.419,
+      "methods": {
+        "popularity": {
+          "precision_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "token_overlap": 0.0,
+          "top_tags": [
+            "funny",
+            "comedy",
+            "pop",
+            "rap",
+            "bts"
+          ]
+        },
+        "bm25_diversity": {
+          "precision_at_5": 0.4,
+          "ndcg_at_5": 0.38356636737133565,
+          "token_overlap": 0.15,
+          "top_tags": [
+            "home cooking",
+            "recipes",
+            "cooking",
+            "home",
+            "dessert recipes"
+          ]
+        },
+        "dense_only": {
+          "precision_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "token_overlap": 0.2,
+          "top_tags": [
+            "home cooking",
+            "food recipes",
+            "easy recipes",
+            "healthy recipes",
+            "best recipes"
+          ]
+        },
+        "hybrid_no_diversity": {
+          "precision_at_5": 0.4,
+          "ndcg_at_5": 0.27727342735504823,
+          "token_overlap": 0.18333333333333332,
+          "top_tags": [
+            "home cooking",
+            "easy recipes",
+            "food recipes",
+            "cooking",
+            "recipes"
+          ]
+        },
+        "hybrid_diversity": {
+          "precision_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "token_overlap": 0.2,
+          "top_tags": [
+            "home cooking",
+            "easy recipes",
+            "food recipes",
+            "healthy recipes",
+            "best recipes"
+          ]
+        }
+      }
+    },
+    {
+      "query": "Photography camera equipment",
+      "judged_relevant_in_corpus": [
+        "camera",
+        "cameras",
+        "canon",
+        "photography"
+      ],
+      "seconds_all_methods": 1.056,
+      "methods": {
+        "popularity": {
+          "precision_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "token_overlap": 0.0,
+          "top_tags": [
+            "funny",
+            "comedy",
+            "pop",
+            "rap",
+            "bts"
+          ]
+        },
+        "bm25_diversity": {
+          "precision_at_5": 0.4,
+          "ndcg_at_5": 0.44149241373678083,
+          "token_overlap": 0.1,
+          "top_tags": [
+            "equipment",
+            "photography",
+            "camera",
+            "dance photography",
+            "caught on camera"
+          ]
+        },
+        "dense_only": {
+          "precision_at_5": 0.6,
+          "ndcg_at_5": 0.787702056960637,
+          "token_overlap": 0.05,
+          "top_tags": [
+            "photography",
+            "cameras",
+            "photographer",
+            "smartphone camera",
+            "camera"
+          ]
+        },
+        "hybrid_no_diversity": {
+          "precision_at_5": 0.4,
+          "ndcg_at_5": 0.6366824387328317,
+          "token_overlap": 0.1,
+          "top_tags": [
+            "photography",
+            "camera",
+            "equipment",
+            "smartphone camera",
+            "dance photography"
+          ]
+        },
+        "hybrid_diversity": {
+          "precision_at_5": 0.4,
+          "ndcg_at_5": 0.6366824387328317,
+          "token_overlap": 0.10833333333333332,
+          "top_tags": [
+            "photography",
+            "camera",
+            "equipment",
+            "smartphone camera",
+            "high speed camera"
+          ]
+        }
+      }
+    },
+    {
+      "query": "Video gaming computer accessories",
+      "judged_relevant_in_corpus": [
+        "computer",
+        "games",
+        "gaming",
+        "pc gaming",
+        "video games"
+      ],
+      "seconds_all_methods": 1.696,
+      "methods": {
+        "popularity": {
+          "precision_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "token_overlap": 0.0,
+          "top_tags": [
+            "funny",
+            "comedy",
+            "pop",
+            "rap",
+            "bts"
+          ]
+        },
+        "bm25_diversity": {
+          "precision_at_5": 0.4,
+          "ndcg_at_5": 0.3156484524795145,
+          "token_overlap": 0.1,
+          "top_tags": [
+            "accessories",
+            "gaming video",
+            "computer",
+            "gaming",
+            "dirty computer"
+          ]
+        },
+        "dense_only": {
+          "precision_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "token_overlap": 0.225,
+          "top_tags": [
+            "gaming pc",
+            "gaming setup",
+            "gaming video",
+            "gaming laptop",
+            "video game awards"
+          ]
+        },
+        "hybrid_no_diversity": {
+          "precision_at_5": 0.2,
+          "ndcg_at_5": 0.21398626473452756,
+          "token_overlap": 0.25,
+          "top_tags": [
+            "gaming video",
+            "gaming",
+            "accessories",
+            "gaming pc",
+            "gaming setup"
+          ]
+        },
+        "hybrid_diversity": {
+          "precision_at_5": 0.2,
+          "ndcg_at_5": 0.13120507751234178,
+          "token_overlap": 0.25,
+          "top_tags": [
+            "gaming video",
+            "accessories",
+            "gaming pc",
+            "gaming setup",
+            "gaming"
+          ]
+        }
+      }
+    }
+  ]
+}

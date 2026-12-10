@@ -11,13 +11,13 @@
                 <label>Target assets (multiple images)</label>
                 <div class="file-upload-zone" id="drop-zone" tabindex="0" aria-label="Image upload area">
                     <!-- no name: files are attached via FormData on submit (avoids empty multipart + DataTransfer quirks) -->
-                    <input type="file" id="campaign-assets" class="file-input-hidden" accept="image/*" multiple tabindex="-1" aria-hidden="true">
+                    <input type="file" id="campaign-assets" class="file-input-hidden" accept="image/png,image/jpeg,image/webp" multiple tabindex="-1" aria-hidden="true">
                     <div id="preview-empty" role="button" tabindex="0" aria-label="Choose image files">
                         <div id="preview-text" style="line-height: 1.6;">
                             Drag images here or click to browse<br>
                             <span style="font-size: 13px; opacity: 0.85;">Multiple files · use × on a thumbnail to remove</span>
                         </div>
-                        <p class="file-upload-hint" id="upload-hint-empty">You can submit without images (no reference assets will be used).</p>
+                        <p class="file-upload-hint" id="upload-hint-empty">Optional previews only; images are not sent to the language model.</p>
                     </div>
                     <div id="preview-gallery" class="asset-preview-grid" hidden></div>
                     <div class="file-upload-add-row" id="add-more-row" hidden>
@@ -28,17 +28,17 @@
 
             <div class="form-group">
                 <label>ENTITY NAME</label>
-                <input type="text" name="product" placeholder="[ ENTER PRODUCT / ENTITY ]" required>
+                <input type="text" name="product" maxlength="200" placeholder="[ ENTER PRODUCT / ENTITY ]" required>
             </div>
             
             <div class="form-group" style="margin-top: 15px;">
                 <label>PRODUCT DETAILS / BRIEF</label>
-                <textarea name="product_details" placeholder="[ DESCRIBE CORE FEATURES, VIBE, OR FINE-TUNING CONTEXT ]" rows="3"></textarea>
+                <textarea name="product_details" maxlength="6000" placeholder="[ DESCRIBE CORE FEATURES, VIBE, OR CAMPAIGN CONTEXT ]" rows="3"></textarea>
             </div>
 
             <div class="form-group">
                 <label>PARAMETERS (AUDIENCE)</label>
-                <input type="text" name="audience" placeholder="[ GEN Z / TARGET DEMO ]">
+                <input type="text" name="audience" maxlength="500" placeholder="[ GEN Z / TARGET DEMO ]">
             </div>
 
             <div class="form-group">
@@ -54,6 +54,7 @@
             <button type="submit" class="hud-btn" id="campaign-submit" style="width: 100%; justify-content: center; margin-top: 20px;">
                 INITIALIZE SEQUENCE
             </button>
+            <p id="form-status" role="status" aria-live="polite" hidden></p>
         </form>
     </div>
 
@@ -88,9 +89,15 @@
 
     /** @type {File[]} */
     let stagedFiles = [];
+    let submitting = false;
+    const status = document.getElementById('form-status');
+    function showStatus(message) {
+        status.textContent = message;
+        status.hidden = !message;
+    }
 
     function isImageFile(f) {
-        return f.type.startsWith('image/');
+        return ['image/png', 'image/jpeg', 'image/webp'].includes(f.type);
     }
 
     function renderGallery() {
@@ -134,8 +141,23 @@
     }
 
     function appendFiles(fileList) {
-        const arr = Array.from(fileList || []).filter(isImageFile);
-        arr.forEach(function (f) { stagedFiles.push(f); });
+        const arr = Array.from(fileList || []);
+        if (arr.some(f => !isImageFile(f) || f.size > 2 * 1024 * 1024)) {
+            showStatus('Please choose PNG, JPEG or WebP images, up to 2 MB each.');
+            fileInput.value = '';
+            return;
+        }
+        const combined = [...stagedFiles];
+        arr.forEach(f => {
+            if (!combined.some(existing => existing.name === f.name && existing.size === f.size && existing.lastModified === f.lastModified)) combined.push(f);
+        });
+        if (combined.length > 4 || combined.reduce((sum,f) => sum + f.size, 0) > 4 * 1024 * 1024) {
+            showStatus('Choose up to four images, with a combined size under 4 MB.');
+            fileInput.value = '';
+            return;
+        }
+        stagedFiles = combined;
+        showStatus('');
         try { fileInput.value = ''; } catch (err) { /* ignore */ }
         renderGallery();
     }
@@ -143,6 +165,11 @@
     fileInput.addEventListener('change', function () {
         if (fileInput.files && fileInput.files.length) appendFiles(fileInput.files);
     });
+
+    dropZone.addEventListener('keydown', function(e) {
+        if (e.target === dropZone && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); fileInput.click(); }
+    });
+    dropZone.addEventListener('click', function(e) { if (e.target === dropZone) fileInput.click(); });
 
     btnAddMore.addEventListener('click', function (e) {
         e.preventDefault();
@@ -177,15 +204,21 @@
     });
 
     form.addEventListener('submit', function (e) {
-        if (stagedFiles.length === 0) {
-            return;
-        }
         e.preventDefault();
-        if (submitBtn) submitBtn.disabled = true;
+        if (submitting) return;
+        const product = form.querySelector('[name="product"]');
+        if (!product.value.trim()) { showStatus('Please enter a product or entity name.'); product.focus(); return; }
+        submitting = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'GENERATING…';
+        form.setAttribute('aria-busy', 'true');
+        showStatus('Retrieving topics and preparing your campaign. This may take a minute.');
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 120000);
         var fd = new FormData();
         fd.append('product', form.querySelector('[name="product"]').value);
         fd.append('product_details', form.querySelector('[name="product_details"]').value);
-        fd.append('audience', form.querySelector('[name="audience"]').value);
+        fd.append('audience', form.querySelector('[name="audience"]').value.trim() || 'general audience');
         fd.append('goal', form.querySelector('[name="goal"]').value);
         stagedFiles.forEach(function (f) {
             fd.append('assets', f, f.name || 'image');
@@ -195,26 +228,33 @@
             method: 'POST',
             body: fd,
             credentials: 'same-origin',
+            signal: controller.signal,
         })
             .then(function (res) {
                 if (!res.ok) {
                     return res.text().then(function (t) {
-                        throw new Error(res.status + ' ' + (t || '').slice(0, 200));
+                        let message = 'Request failed (' + res.status + '). Please try again.';
+                        try { const data = JSON.parse(t); if (typeof data.detail === 'string') message = data.detail; } catch (_) {}
+                        throw new Error(message);
                     });
                 }
                 return res.text();
             })
             .then(function (html) {
+                clearTimeout(timeout);
                 document.open();
                 document.write(html);
                 document.close();
             })
             .catch(function (err) {
-                console.error(err);
-                alert('Submit failed: ' + (err && err.message ? err.message : String(err)));
+                showStatus(err.name === 'AbortError' ? 'The request timed out. Your brief is preserved; please retry.' : 'Unable to generate: ' + err.message);
             })
             .finally(function () {
-                if (submitBtn) submitBtn.disabled = false;
+                clearTimeout(timeout);
+                submitting = false;
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'INITIALIZE SEQUENCE';
+                form.removeAttribute('aria-busy');
             });
     });
 })();

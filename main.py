@@ -1,7 +1,8 @@
 import base64
 from typing import Any, Dict, List, Optional
 
-from fastapi import FastAPI, Request, Form, File, UploadFile
+from fastapi import FastAPI, Request, Form, File, UploadFile, HTTPException
+from starlette.concurrency import run_in_threadpool
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -81,19 +82,29 @@ async def campaign(
     goal: str = Form("increase brand awareness"),
     assets: Optional[List[UploadFile]] = File(default=None),
 ):
-    data = normalize_campaign_data(
-        generate_campaign(product, product_details, audience, goal)
-    )
+    if not product.strip() or len(product) > 200 or len(product_details) > 6000 or len(audience) > 500 or len(goal) > 500:
+        raise HTTPException(422, "Please keep the product under 200 characters and brief under 6000.")
+    if len(assets or []) > 4:
+        raise HTTPException(413, "Up to four images are supported.")
 
     images_b64: List[str] = []
+    total_bytes = 0
     for asset in assets or []:
         if asset and getattr(asset, "filename", None):
-            content = await asset.read()
+            content = await asset.read(2 * 1024 * 1024 + 1)
+            if len(content) > 2 * 1024 * 1024:
+                raise HTTPException(413, "Images must be under 2 MB.")
+            if asset.content_type not in {"image/png", "image/jpeg", "image/webp"}:
+                raise HTTPException(415, "Use PNG, JPEG or WebP images.")
+            total_bytes += len(content)
+            if total_bytes > 4 * 1024 * 1024:
+                raise HTTPException(413, "Combined image size must be under 4 MB.")
             ct = asset.content_type or "image/png"
             images_b64.append(
                 f"data:{ct};base64,{base64.b64encode(content).decode('utf-8')}"
             )
 
+    data = normalize_campaign_data(await run_in_threadpool(generate_campaign, product, product_details, audience, goal))
     return templates.TemplateResponse(
         "campaign.html",
         {

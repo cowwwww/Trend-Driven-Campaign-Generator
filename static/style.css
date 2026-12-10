@@ -480,3 +480,18 @@ input::placeholder {
   }
 }
 
+
+/* Preserve the existing design while fixing hidden previews and small-screen overflow. */
+[hidden] { display: none !important; }
+.dashboard > * { min-width: 0; }
+.panel { overflow-wrap: anywhere; }
+textarea { resize: vertical; }
+.action-bar { flex-wrap: wrap; }
+.hud-btn:disabled { cursor: wait; opacity: 0.65; }
+#form-status { font-size: 13px; color: var(--hud-blue); }
+@media (max-width: 600px) {
+  .container { padding: 80px 24px 32px; }
+  .wireframe-container > div:last-child { right: 0 !important; }
+}
+
+.wireframe-container .hud-corner { position: absolute; }
