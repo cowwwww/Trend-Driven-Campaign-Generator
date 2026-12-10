@@ -26,17 +26,18 @@
 
         <div style="margin-top: 30px;">
             <a href="/" class="hud-btn" style="width:100%; justify-content: center;">
-                [ RECALIBRATE / NEW ]
+                RECALIBRATE / NEW
             </a>
         </div>
     </div>
 
     <!-- CENTER PANEL: GENERATED SCRIPTS -->
-    <div class="panel" style="max-height: 700px; overflow-y: auto;">
+    <div class="panel">
         <span class="panel-header">CAMPAIGN_OUTPUT</span>
+        <div class="campaign-scroll" style="max-height: 660px; overflow-y: auto;">
         
         <div style="margin-bottom: 20px; font-size: 18px;">
-            <span>> TOTAL VIDEOS GENERATED: 5</span>
+            <span>> TOTAL VIDEOS GENERATED: {{ data.videos|length }}</span>
         </div>
 
         {% if data.campaign_creative_summary %}
@@ -134,13 +135,15 @@ CTA:
         {% endfor %}
         
         <button class="hud-btn" onclick="copyAll()" style="width:100%; justify-content:center;">
-            [ EXPORT ALL SEQUENCES ]
+            EXPORT ALL SEQUENCES
         </button>
+    </div>
+
     </div>
 
     <!-- RIGHT PANEL: MILESTONES -->
     <div class="panel" style="align-self: start;">
-        <span class="panel-header panel-header-right">PROJECTIONS</span>
+        <span class="panel-header panel-header-right">EXPERIMENT PLAN</span>
         
         {% for m in data.milestones %}
         <div style="margin-bottom: 15px; border-bottom: 1px solid var(--grid-color); padding-bottom: 10px;">
@@ -151,13 +154,12 @@ CTA:
         {% endfor %}
 
         <div style="margin-top: 20px;">
-            <label>INTEGRATION PROBABILITY</label>
+            {% set evidenced = data.videos|selectattr('evidence', 'defined')|list|length %}
+            <label>TOPIC EVIDENCE</label>
             <div class="tech-bar">
-                <div class="active"></div><div class="active"></div><div class="active"></div>
-                <div class="active"></div><div class="active"></div><div class="active"></div>
-                <div class="active"></div><div class="active"></div><div></div><div></div>
+                {% for segment in range(10) %}<div{% if data.videos and segment < 10 * evidenced / (data.videos|length) %} class="active"{% endif %}></div>{% endfor %}
             </div>
-            <div style="text-align:right; font-size: 12px; margin-top:2px;">82.5%</div>
+            <div style="text-align:right; font-size: 12px; margin-top:2px;">{{ evidenced }} / {{ data.videos|length }} topics have retrieval evidence</div>
         </div>
     </div>
 </div>
@@ -192,15 +194,19 @@ CTA:
 </textarea>
 
 <script>
+async function copyText(text, message) {
+    try {
+        await navigator.clipboard.writeText(text);
+        alert(message);
+    } catch (error) {
+        alert('Clipboard access was unavailable. Please select the script text and copy it manually.');
+    }
+}
 function copyScript(idx) {
-    var text = document.getElementById('hidden-script-' + idx).innerText;
-    navigator.clipboard.writeText(text);
-    alert('SEQUENCE ' + idx + ' EXTRACTED');
+    return copyText(document.getElementById('hidden-script-' + idx).innerText, 'SEQUENCE ' + idx + ' EXTRACTED');
 }
 function copyAll() {
-    var text = document.getElementById('all-scripts').value;
-    navigator.clipboard.writeText(text);
-    alert('ALL SEQUENCES EXTRACTED TO CLIPBOARD');
+    return copyText(document.getElementById('all-scripts').value, 'ALL SEQUENCES EXTRACTED TO CLIPBOARD');
 }
 </script>
 {% endblock %}

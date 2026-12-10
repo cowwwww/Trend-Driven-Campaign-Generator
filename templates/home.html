@@ -449,7 +449,10 @@
         currentShape = (currentShape + 1) % 6;
     }
 
-    setInterval(updateTargets, 4000);
+    const shapeTimer = setInterval(() => {
+        if (canvas.isConnected) updateTargets();
+        else clearInterval(shapeTimer);
+    }, 4000);
     updateTargets();
 
     // Mouse Interaction
@@ -501,6 +504,7 @@
     canvas.style.cursor = 'grab';
 
     function animate() {
+        if (!canvas.isConnected) return;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         time += 0.003;
         
